@@ -34,6 +34,8 @@ jobs:
         with:
           path: dl
           merge-multiple: true
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Concat + silent AAC + verify
         run: |
           printf "file 'dl/chunk0.mp4'\nfile 'dl/chunk1.mp4'\n" > list.txt
